@@ -1,0 +1,14 @@
+name = "dianyan"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = false
+
+routes = [
+  { pattern = "kaomoji.kairin.cc/api/dianyan*", zone_name = "kairin.cc" }
+]
+
+[[kv_namespaces]]
+binding = "DIANYAN"
+id = "a88efbd516a84d5ebc76fe7308fd1a0a"
+
+# WRITE_TOKEN 是 secret：npx wrangler secret put WRITE_TOKEN

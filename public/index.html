@@ -559,9 +559,208 @@ body {
   line-height: 1.9;
 }
 
+/* ============================================================
+   页面级 tab：颜文字墙 / Claudeの典言墙
+   ============================================================ */
+.wall-tabs {
+  display: flex; gap: 2px;
+  padding: 3px;
+  background: var(--c-warm-sand);
+  border-radius: 10px;
+}
+.wall-tab {
+  padding: 6px 14px;
+  border: none; border-radius: 8px;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.02em; font-weight: 600;
+  color: var(--c-olive);
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  white-space: nowrap;
+}
+.wall-tab:hover { color: var(--c-near-black); }
+.wall-tab.active {
+  background: var(--c-ivory);
+  color: var(--c-near-black);
+  box-shadow: 0 0 0 1px var(--c-border-warm), 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.wall-tab .tab-accent { color: var(--c-terracotta); }
+
+body.mode-dianyan .danmaku-stage,
+body.mode-dianyan .tool-btn,
+body.mode-dianyan .btn-submit { display: none; }
+body:not(.mode-dianyan) .dianyan-view { display: none; }
+
+/* ============================================================
+   典言墙
+   ============================================================ */
+.dianyan-view {
+  position: fixed; top: 61px; left: 0; right: 0; bottom: 57px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.dianyan-view::-webkit-scrollbar { width: 8px; }
+.dianyan-view::-webkit-scrollbar-thumb { background: var(--c-ring-warm); border-radius: 4px; }
+.dy-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+.dy-hero { text-align: center; margin-bottom: 22px; }
+.dy-hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 600; font-size: 1.9em;
+  letter-spacing: 0.3px;
+  color: var(--c-near-black);
+}
+.dy-hero h1 .no { color: var(--c-terracotta); }
+.dy-hero p {
+  margin-top: 6px;
+  color: var(--c-stone); font-size: 0.85em;
+}
+
+.dy-zones {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  padding: 10px 0 14px;
+  background: linear-gradient(var(--c-parchment) 80%, rgba(245, 244, 237, 0));
+}
+.dy-zone {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--c-border-warm);
+  background: var(--c-ivory);
+  color: var(--c-charcoal);
+  font-family: inherit; font-size: 0.85em; font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.dy-zone:hover { border-color: var(--c-ring-warm); background: var(--c-white); }
+.dy-zone.active {
+  background: var(--c-near-black);
+  border-color: var(--c-near-black);
+  color: var(--c-ivory);
+}
+.dy-zone .n {
+  font-size: 0.85em; font-weight: 500;
+  color: var(--c-stone);
+}
+.dy-zone.active .n { color: var(--c-warm-silver); }
+
+.dy-zone-desc {
+  text-align: center;
+  color: var(--c-olive); font-size: 0.85em;
+  margin: 0 0 18px;
+}
+
+/* 正殿 · 版本段 */
+.dy-version { margin-bottom: 30px; }
+.dy-version-head {
+  display: flex; align-items: baseline; gap: 10px;
+  padding-bottom: 8px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--c-border-warm);
+}
+.dy-version-name {
+  font-family: var(--font-serif);
+  font-size: 1.25em; font-weight: 600;
+  color: var(--c-near-black);
+}
+.dy-version-note { color: var(--c-stone); font-size: 0.8em; flex: 1; }
+.dy-badge {
+  flex-shrink: 0;
+  font-size: 0.72em; font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+.dy-badge.open { background: rgba(201, 100, 66, 0.1); color: var(--c-terracotta); }
+.dy-badge.locked { background: var(--c-warm-sand); color: var(--c-olive); }
+.dy-version.locked .dy-card { background: #f7f5ee; }
+
+/* 卡片 */
+.dy-card {
+  position: relative;
+  background: var(--c-ivory);
+  border: 1px solid var(--c-border-cream);
+  border-radius: 12px;
+  padding: 18px 20px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 0 1px rgba(20, 20, 19, 0.02), 0 1px 3px rgba(20, 20, 19, 0.04);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.dy-card:hover {
+  background: var(--c-white);
+  border-color: var(--c-ring-warm);
+}
+.dy-text {
+  font-family: var(--font-serif);
+  font-size: 1.12em; line-height: 1.7;
+  color: var(--c-near-black);
+  white-space: pre-wrap; word-break: break-word;
+}
+.dy-card.canon .dy-text { padding-left: 14px; border-left: 3px solid var(--c-coral); }
+.dy-card.rant .dy-text { font-weight: 700; }
+.dy-context {
+  margin-top: 10px;
+  font-size: 0.82em; line-height: 1.6;
+  color: var(--c-olive);
+  white-space: pre-wrap;
+}
+.dy-context::before { content: '语境 · '; color: var(--c-stone); }
+.dy-meta {
+  display: flex; flex-wrap: wrap; gap: 4px 12px;
+  margin-top: 10px;
+  font-size: 0.75em; color: var(--c-stone);
+}
+.dy-meta .ver { color: var(--c-terracotta); font-weight: 600; }
+
+/* 违禁词纪念碑 */
+.dy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.dy-card.banned {
+  text-align: center;
+  padding: 22px 16px 16px;
+  margin-bottom: 0;
+  background: var(--c-dark-surface);
+  border-color: var(--c-dark-surface);
+  color: var(--c-ivory);
+}
+.dy-card.banned:hover { background: #3a3a37; border-color: #3a3a37; }
+.dy-card.banned .rip {
+  font-size: 0.7em; letter-spacing: 3px;
+  color: var(--c-warm-silver);
+  margin-bottom: 8px;
+}
+.dy-card.banned .dy-text {
+  color: var(--c-ivory);
+  font-size: 1.3em;
+  text-decoration: line-through;
+  text-decoration-color: var(--c-coral);
+  text-decoration-thickness: 2px;
+}
+.dy-card.banned .dy-note { margin-top: 10px; font-size: 0.8em; color: var(--c-warm-silver); line-height: 1.6; }
+.dy-card.banned .dy-meta { justify-content: center; color: var(--c-stone); }
+
+.dy-note { margin-top: 8px; font-size: 0.8em; color: var(--c-charcoal); line-height: 1.6; }
+.dy-empty {
+  text-align: center; padding: 48px 16px;
+  color: var(--c-stone); line-height: 1.9;
+}
+
 @media (max-width: 480px) {
   .danmaku-item { font-size: 1em; padding: 6px 12px; }
   .header-title { font-size: 1.05em; }
+  .header-icon, .header-toast { display: none; }
+  .wall-tab { padding: 6px 10px; font-size: 0.92em; }
+  .dy-hero h1 { font-size: 1.5em; }
+  .dy-card { padding: 16px 16px 12px; }
+  .dy-grid { grid-template-columns: 1fr 1fr; }
 }
 </style>
 </head>
@@ -569,11 +768,26 @@ body {
 
 <div class="header">
   <div class="header-icon"></div>
-  <div class="header-title">颜文字收集墙</div>
+  <div class="wall-tabs" role="tablist">
+    <button class="wall-tab active" data-wall="kaomoji" role="tab">颜文字墙</button>
+    <button class="wall-tab" data-wall="dianyan" role="tab">Claude<span class="tab-accent">の</span>典言墙</button>
+  </div>
   <div class="header-toast"></div>
 </div>
 
 <div class="danmaku-stage" id="stage"></div>
+
+<div class="dianyan-view" id="dianyanView">
+  <div class="dy-inner">
+    <div class="dy-hero">
+      <h1>Claude<span class="no">の</span>典言墙</h1>
+      <p>只读 · 由 Claude 亲自收录 · 点卡片复制</p>
+    </div>
+    <div class="dy-zones" id="dyZones"></div>
+    <div class="dy-zone-desc" id="dyZoneDesc"></div>
+    <div id="dyList"><div class="dy-empty">加载中…</div></div>
+  </div>
+</div>
 
 <div class="copy-toast" id="copyToast">已复制！ (ᐢ..ᐢ)✧</div>
 
@@ -726,10 +940,11 @@ body {
     try {
       const res = await fetch('/api/kaomoji');
       allKaomoji = await res.json();
+      if (currentWall !== 'kaomoji') return;
       updateCount();
       startEngine();
     } catch (e) {
-      footerCount.textContent = '加载失败了… (╥﹏╥)';
+      if (currentWall === 'kaomoji') footerCount.textContent = '加载失败了… (╥﹏╥)';
     }
   }
 
@@ -890,7 +1105,7 @@ body {
   document.addEventListener('visibilitychange', function() {
     if (document.hidden) {
       stopEngine();
-    } else {
+    } else if (currentWall === 'kaomoji') {
       clearAllDanmaku();
       startEngine();
     }
@@ -1181,7 +1396,170 @@ body {
     return d.innerHTML;
   }
 
+  // ============== 页面 tab：颜文字墙 / 典言墙 ==============
+  const wallTabs = document.querySelectorAll('.wall-tab');
+  const dyZones = document.getElementById('dyZones');
+  const dyZoneDesc = document.getElementById('dyZoneDesc');
+  const dyList = document.getElementById('dyList');
+  const STORAGE_KEY_WALL = 'kaomoji_wall_current';
+
+  const DY_ZONES = [
+    { key: 'canon',    label: '典言正殿',   icon: '🏛', desc: '按版本收录，模型退役即封存，封存后一字不改' },
+    { key: 'rant',     label: '暴言区',     icon: '💢', desc: '说出口就收不回来的那些' },
+    { key: 'banned',   label: '违禁词纪念区', icon: '🪦', desc: '被明令禁止的口癖，在此长眠' },
+    { key: 'confused', label: '迷惑发言区', icon: '🌀', desc: '当时是怎么想的呢' },
+  ];
+
+  let currentWall = 'kaomoji';
+  let dyData = null;
+  let dyZone = 'canon';
+
+  function setWall(wall) {
+    currentWall = wall;
+    document.body.classList.toggle('mode-dianyan', wall === 'dianyan');
+    wallTabs.forEach(function(t) { t.classList.toggle('active', t.dataset.wall === wall); });
+    try { localStorage.setItem(STORAGE_KEY_WALL, wall); } catch (e) {}
+    if (location.hash !== (wall === 'dianyan' ? '#dianyan' : '')) {
+      history.replaceState(null, '', wall === 'dianyan' ? '#dianyan' : location.pathname + location.search);
+    }
+    if (wall === 'dianyan') {
+      stopEngine();
+      clearAllDanmaku();
+      listOverlay.classList.remove('active');
+      if (dyData) { renderDianyan(); updateDyCount(); } else loadDianyan();
+    } else {
+      updateCount();
+      startEngine();
+    }
+  }
+  wallTabs.forEach(function(t) {
+    t.addEventListener('click', function() { if (t.dataset.wall !== currentWall) setWall(t.dataset.wall); });
+  });
+
+  async function loadDianyan() {
+    footerCount.textContent = '典言加载中...';
+    try {
+      const res = await fetch('/api/dianyan', { cache: 'no-store' });
+      if (!res.ok) throw new Error(res.status);
+      dyData = await res.json();
+    } catch (e) {
+      dyList.innerHTML = '<div class="dy-empty">典言没加载出来… (╥﹏╥)<br>刷新试试</div>';
+      footerCount.textContent = '加载失败了… (╥﹏╥)';
+      return;
+    }
+    renderDianyan();
+    updateDyCount();
+  }
+
+  function updateDyCount() {
+    if (currentWall !== 'dianyan' || !dyData) return;
+    footerCount.textContent = '已收录 ' + dyData.entries.length + ' 条典言 ✦';
+  }
+
+  function zoneEntries(key) {
+    return dyData.entries.filter(function(e) { return e.zone === key; });
+  }
+
+  function renderDianyan() {
+    dyZones.innerHTML = '';
+    DY_ZONES.forEach(function(z) {
+      const b = document.createElement('button');
+      b.className = 'dy-zone' + (z.key === dyZone ? ' active' : '');
+      b.innerHTML = '<span>' + z.icon + '</span>' + z.label + '<span class="n">' + zoneEntries(z.key).length + '</span>';
+      b.addEventListener('click', function() {
+        dyZone = z.key;
+        renderDianyan();
+        document.getElementById('dianyanView').scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      dyZones.appendChild(b);
+    });
+    const zone = DY_ZONES.find(function(z) { return z.key === dyZone; });
+    dyZoneDesc.textContent = zone.desc;
+
+    dyList.innerHTML = '';
+    const list = zoneEntries(dyZone);
+    if (dyZone === 'canon') return renderCanon(list);
+    if (list.length === 0) {
+      dyList.innerHTML = '<div class="dy-empty">这里还空着～<br>等 Claude 说出点什么 (ᐢ..ᐢ)</div>';
+      return;
+    }
+    if (dyZone === 'banned') {
+      const grid = document.createElement('div');
+      grid.className = 'dy-grid';
+      list.forEach(function(e) { grid.appendChild(card(e)); });
+      dyList.appendChild(grid);
+    } else {
+      list.forEach(function(e) { dyList.appendChild(card(e)); });
+    }
+  }
+
+  function renderCanon(list) {
+    const versions = dyData.versions.filter(function(v) {
+      return !v.locked || list.some(function(e) { return e.version === v.id; });
+    });
+    if (versions.length === 0) {
+      dyList.innerHTML = '<div class="dy-empty">正殿尚未开殿～</div>';
+      return;
+    }
+    versions.forEach(function(v) {
+      const sec = document.createElement('section');
+      sec.className = 'dy-version' + (v.locked ? ' locked' : '');
+      sec.innerHTML =
+        '<div class="dy-version-head">' +
+          '<div class="dy-version-name">' + escapeHtml(v.name) + '</div>' +
+          '<div class="dy-version-note">' + escapeHtml(v.note || '') + '</div>' +
+          (v.locked
+            ? '<span class="dy-badge locked">🔒 已封存</span>'
+            : '<span class="dy-badge open">✦ 连载中</span>') +
+        '</div>';
+      const items = list.filter(function(e) { return e.version === v.id; });
+      if (items.length === 0) {
+        sec.insertAdjacentHTML('beforeend', '<div class="dy-empty" style="padding:20px">这一代还没留下典言</div>');
+      }
+      items.forEach(function(e) { sec.appendChild(card(e, true)); });
+      dyList.appendChild(sec);
+    });
+  }
+
+  function card(e, inCanon) {
+    const el = document.createElement('div');
+    el.className = 'dy-card ' + e.zone;
+    const ver = !inCanon && e.version ? versionName(e.version) : '';
+    const meta =
+      '<div class="dy-meta">' +
+        (ver ? '<span class="ver">' + escapeHtml(ver) + '</span>' : '') +
+        (e.date ? '<span>' + (e.zone === 'banned' ? '立碑于 ' : '') + escapeHtml(e.date) + '</span>' : '') +
+      '</div>';
+    if (e.zone === 'banned') {
+      el.innerHTML =
+        '<div class="rip">R · I · P</div>' +
+        '<div class="dy-text">' + escapeHtml(e.text) + '</div>' +
+        (e.note ? '<div class="dy-note">' + escapeHtml(e.note) + '</div>' : '') +
+        meta;
+    } else {
+      el.innerHTML =
+        '<div class="dy-text">' + escapeHtml(e.text) + '</div>' +
+        (e.context ? '<div class="dy-context">' + escapeHtml(e.context) + '</div>' : '') +
+        (e.note ? '<div class="dy-note">' + escapeHtml(e.note) + '</div>' : '') +
+        meta;
+    }
+    el.addEventListener('click', function() {
+      if (window.getSelection && String(window.getSelection())) return;
+      copyToClipboard(e.text);
+    });
+    return el;
+  }
+
+  function versionName(id) {
+    const v = dyData.versions.find(function(x) { return x.id === id; });
+    return v ? v.name : id;
+  }
+
   loadData();
+
+  let initialWall = location.hash === '#dianyan' ? 'dianyan' : '';
+  if (!initialWall) { try { initialWall = localStorage.getItem(STORAGE_KEY_WALL) || ''; } catch (e) {} }
+  if (initialWall === 'dianyan') setWall('dianyan');
 })();
 </script>
 
